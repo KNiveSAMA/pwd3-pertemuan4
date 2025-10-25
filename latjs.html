@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>latihan js</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            background-color: #da1414ff;
+            color: white;
+            text-align: right;
+            padding: 10px;
+        }
+        
+        .content {
+            height: 5000px;
+            background: linear-gradient(to bottom, #f5f5f5, #ddd);
+        }
+        
+        #toTopBtn:hover {
+            opacity: 100%;
+            transform: scale(1.1);
+        }
+        
+        #toTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #f11010;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 50%;
+            display: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        a {
+            color: #000000ff;
+        }
+        
+        a:hover {
+            color: #ffffffff;
+            text-decoration: underline;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #da1818ff;
+            padding: 15px;
+        }
+        
+        nav .logo {
+            padding: 20px;
+            text-align: left;
+        }
+        
+        nav .menu {
+            padding: 20px;
+            flex: 1;
+            text-align: right;
+        }
+        
+        section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            padding: 20px;
+            background-color: #f3f3f3;
+            flex: 1;
+        }
+        
+        article {
+            background-color: #ffe599;
+            padding: 20px;
+            text-align: left;
+        }
+        
+        aside {
+            background-color: #f9cb9c;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: #999999;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <p>Welcome</p>
+    </header>
+
+    <div class="content">
+        <nav>
+            <img src="logo.svg" alt="Logo MySite" style="max-width:70px; height:auto;">
+            <div class="menu">
+                <a href="latjs.html">Home</a>
+                <a href="profile.html">Profile</a>
+                <a href="data.html">data</a>
+            </div>
+        </nav>
+
+        <section>
+            <article>
+                <h1 style="text-align:center">
+                    Seorang idol diketahui ingin menikahi ayam goreng
+                </h1>
+                <br>
+                <p>
+                    seorang idol lokal naungan dari 48 sister group diketahui sangat mencintai yang namanya ayam goreng hingga ia ingin menikahi si ayam goreng nya
+                </p>
+            </article>
+            <aside>
+                <img src="holdup.jpg" alt="mata mata" style="max-width:270px; height:auto;">
+            </aside>
+        </section>
+    </div>
+
+    <button id="toTopBtn" title="Go to top">Atas</button>
+
+    <footer>
+        <p>Footer</p>
+    </footer>
+
+    <script>
+        const toTopBtn = document.getElementById("toTopBtn");
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+                toTopBtn.style.display = "block";
+            } else {
+                toTopBtn.style.display = "none";
+            }
+        };
+        toTopBtn.addEventListener("click", function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+
+</html>
